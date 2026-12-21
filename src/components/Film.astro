@@ -1,0 +1,103 @@
+---
+import { films } from '../data/site';
+---
+
+<section id="film" class="film">
+  <div class="wrap">
+    <p class="eyebrow">Content & film</p>
+    <h2 class="section-title">Stories I've told</h2>
+
+    <div class="grid">
+      {films.map((f) => (
+        <figure>
+          <div class="frame">
+            {f.youtubeId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${f.youtubeId}`}
+                title={f.title}
+                loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              />
+            ) : (
+              <span>▶</span>
+            )}
+          </div>
+          <figcaption>
+            <strong>{f.title}</strong>
+            <span>{f.note}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© {new Date().getFullYear()} Leah Song. Made with Astro.</p>
+  </div>
+</footer>
+
+<style>
+  .film {
+    background: var(--film-bg);
+    color: var(--film-ink);
+  }
+  .film .section-title {
+    color: var(--film-ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  figure {
+    margin: 0;
+  }
+  .frame {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #2a2622;
+    display: grid;
+    place-items: center;
+    color: #6d655b;
+    font-size: 28px;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  figcaption {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  figcaption span {
+    color: #a59c8f;
+    font-size: 15px;
+  }
+  .footer {
+    background: var(--film-bg);
+    color: #8a8276;
+    font-size: 14px;
+    border-top: 1px solid #2a2622;
+  }
+  .footer p {
+    margin: 0;
+    padding: 28px 0;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

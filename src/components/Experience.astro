@@ -1,0 +1,73 @@
+---
+import { experience } from '../data/site';
+---
+
+<section id="experience" class="experience">
+  <div class="wrap">
+    <p class="eyebrow">Technical experience</p>
+    <h2 class="section-title">Where I've worked</h2>
+
+    {experience.map((job) => (
+      <article class="job">
+        <div class="meta">
+          <p class="dates">{job.dates}</p>
+          <p class="team">{job.team}</p>
+        </div>
+        <div>
+          <h3>
+            {job.role}, <span>{job.org}</span>
+          </h3>
+          <p class="summary">{job.summary}</p>
+          <ul>
+            {job.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .experience {
+    background: var(--bg-alt);
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .meta p {
+    margin: 0 0 4px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .dates {
+    font-weight: 600;
+    color: var(--ink) !important;
+  }
+  h3 {
+    font-size: 32px;
+  }
+  h3 span {
+    color: var(--accent);
+  }
+  .summary {
+    font-size: 19px;
+    margin: 16px 0;
+  }
+  ul {
+    padding-left: 20px;
+    color: var(--ink-soft);
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  @media (max-width: 720px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>
