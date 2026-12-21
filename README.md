@@ -20,15 +20,15 @@ npm run dev
 
 Then open http://localhost:4321.
 
-## Deploy to Cloudflare Pages (recommended: through GitHub)
+## Deploy (Cloudflare Workers)
 
-1. Push this folder to a new GitHub repo.
-2. In the Cloudflare dashboard: Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Framework preset: **Astro**. Build command `npm run build`, output directory `dist`.
-4. Deploy. Every push to `main` redeploys automatically.
-5. Add your custom domain under the project's **Custom domains** tab, then update `site` in
-   `astro.config.mjs`.
+The site is hosted as a Cloudflare Worker connected to this GitHub repo. Every push to `main`
+rebuilds and redeploys it. Settings live in `wrangler.jsonc`: the Worker name, the build command,
+the built files folder (`dist`), and `workers_dev: true`, which keeps the `*.workers.dev` address on.
+
+To use a custom domain, add it in the Worker's **Settings → Domains & Routes**, then update `site`
+in `astro.config.mjs`.
 
 ### Deploy from your laptop instead
 
-`npm run deploy` uses Wrangler, which needs Node 22.19 or newer (`node -v` to check).
+`npm run build && npm run deploy` uses Wrangler, which needs Node 22.19 or newer (`node -v`).

@@ -1,0 +1,17 @@
+// Cloudflare Workers settings for this site.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "personalwebsite",
+  "compatibility_date": "2026-12-01",
+  // Keep the free *.workers.dev address switched on with every deploy.
+  "workers_dev": true,
+  // Build the site before each deploy.
+  "build": {
+    "command": "npm run build"
+  },
+  // Serve the built site files.
+  "assets": {
+    "directory": "./dist"
+  }
+}
