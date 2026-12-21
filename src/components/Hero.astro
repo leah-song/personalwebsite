@@ -49,7 +49,7 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
     <div class="now">
       <div>
         <p class="mono label">Right now</p>
-        <h2>What I'm up to this term</h2>
+        <h2>This term</h2>
       </div>
       <ul>
         {now.map((item) => <li>{item}</li>)}
@@ -60,7 +60,7 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
 
 <style>
   .hero {
-    padding-top: 36px;
+    padding-top: 28px;
   }
   .hero-grid {
     display: grid;
@@ -74,7 +74,7 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
     letter-spacing: -0.025em;
   }
   .intro {
-    margin: 20px 0 24px;
+    margin: 16px 0 20px;
     font-size: 16.5px;
     line-height: 1.62;
     color: var(--muted);
@@ -121,14 +121,14 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
 
   .pillars {
     list-style: none;
-    margin: 48px 0 0;
+    margin: 36px 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--ink);
   }
   .pillars li {
-    padding: 24px 24px 4px;
+    padding: 18px 24px 2px;
     border-left: 1px solid var(--line);
   }
   .pillars li:first-child {
@@ -151,11 +151,11 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
   }
 
   .now {
-    margin-top: 56px;
+    margin-top: 36px;
     background: var(--panel);
-    padding: 32px 36px;
+    padding: 22px 28px;
     display: grid;
-    grid-template-columns: 1fr 1.8fr;
+    grid-template-columns: 1fr 3fr;
     gap: 36px;
   }
   .label {
@@ -178,8 +178,8 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
   }
   .now li {
     border-top: 1px solid var(--line);
-    padding: 12px 0;
-    line-height: 1.5;
+    padding: 9px 0;
+    line-height: 1.45;
     font-size: 14.5px;
   }
 

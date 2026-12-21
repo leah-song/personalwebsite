@@ -3,76 +3,90 @@ import { profile } from '../data/site';
 ---
 
 <footer class="footer">
-  <div class="wrap">
-    <p class="mono kicker">Get in touch</p>
-    <h2>
-      Say <em>hello.</em>
-    </h2>
-    <p class="line">{profile.footerLine}</p>
-    <div class="bottom">
-      <ul>
-        {profile.links.map((l) => (
-          <li>
-            <a class="mono" href={l.href}>
-              {l.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <span class="mono">
-        {profile.name} · {new Date().getFullYear()}
-      </span>
-    </div>
+  <div class="wrap inner">
+    <a href="#top" class="brand">
+      <span class="logo" aria-hidden="true">L<span class="dot"></span></span>
+      {profile.name}
+    </a>
+    <ul>
+      {profile.links.map((l) => (
+        <li>
+          <a class="mono" href={l.href}>
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <span class="mono year">© {new Date().getFullYear()}</span>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin-top: 80px;
+    margin-top: 56px;
     background: var(--ink);
     color: var(--paper);
-    padding: 52px 0 28px;
   }
-  .kicker {
-    color: oklch(70% 0.02 70);
-    margin: 0 0 18px;
-  }
-  .footer h2 {
-    font-size: clamp(40px, 5.5vw, 64px);
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .footer h2 em {
-    font-style: italic;
-  }
-  .line {
-    margin: 18px 0 40px;
-    font-size: 15.5px;
-    color: oklch(85% 0.02 80);
-  }
-  .bottom {
+  .inner {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     flex-wrap: wrap;
-    gap: 20px;
-    padding-top: 20px;
-    border-top: 1px solid oklch(35% 0.02 60);
-    color: oklch(70% 0.02 70);
+    padding-top: 22px;
+    padding-bottom: 22px;
   }
-  .bottom ul {
+  .brand {
     display: flex;
-    gap: 28px;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .logo {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    padding-right: 4px;
+  }
+  .dot {
+    position: absolute;
+    right: 5px;
+    bottom: 6px;
+    width: 3px;
+    height: 3px;
+    background: var(--accent);
+  }
+  ul {
+    display: flex;
+    gap: 24px;
     list-style: none;
     margin: 0;
     padding: 0;
+    flex-wrap: wrap;
   }
-  .bottom a {
+  ul a {
     color: var(--paper);
     text-decoration: none;
   }
-  .bottom a:hover {
+  ul a:hover {
     color: var(--accent);
+  }
+  .year {
+    color: oklch(70% 0.02 70);
+  }
+  @media (max-width: 600px) {
+    .inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
   }
 </style>

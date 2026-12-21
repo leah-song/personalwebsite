@@ -9,22 +9,21 @@ export const profile = {
   // The big headline. Words wrapped in *asterisks* show in the red italic accent.
   headline: 'I build products, *design* how they feel, and film the moments in between.',
   intro:
-    "I'm a computer science student at Duke interested in product, design, and content. I grew up across three countries and have lived on my own since 13, so I've learned to adapt fast and trust my own judgment.",
+    "CS student at Duke working across product, design, and content. Raised in three countries, on my own since 13.",
   // Your photo: add it to /public (e.g. /public/me.jpg) and set photo: '/me.jpg'.
   photo: '/me.jpg',
   photoAlt: 'Leah Song',
   photoCaption: ['Leah Song', 'Duke University'],
   bio: [
-    'Most recently I worked in product at Cloudflare on the Data & Observability team, making alerts easier to find, manage, and trust.',
+    'Most recently, product at Cloudflare on the Data & Observability team.',
     'I bring a global perspective and a creative, authentic eye to everything I make. From school to work and campus organizations, I care about capturing the process and sharing my thoughts as much as I do about the final delivery.',
   ],
   facts: [
     { label: 'Studying', value: 'B.S. Computer Science, Duke ’28' },
-    { label: 'Previously', value: 'Product @ Cloudflare' },
     { label: 'Home', value: 'Three countries and counting' },
     {
       label: 'Involved in',
-      value: 'Duke Technology Scholars (VP, Interview Lab) · Duke Student Government · Resident Assistant',
+      value: 'Duke Technology Scholars · Student Government · Resident Assistant',
     },
   ],
   links: [
@@ -33,22 +32,21 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/leah-song' },
     { label: 'Substack', href: 'https://leahsng.substack.com' },
   ] as Link[],
-  footerLine: 'Always happy to talk product, design, or tech.',
 };
 
 // The four numbered columns under the hero.
 export const pillars = [
-  { title: 'Product', text: 'Talking to users, writing specs, and measuring whether the thing worked.' },
-  { title: 'Design', text: 'Flows and interfaces that feel obvious, down to the empty states.' },
-  { title: 'Tech', text: 'Shipping real software: mobile apps, data pipelines, and tools people use.' },
+  { title: 'Product', text: 'User research, specs, and measuring what worked.' },
+  { title: 'Design', text: 'Interfaces that feel obvious.' },
+  { title: 'Tech', text: 'Apps, data pipelines, and tools people use.' },
 ];
 
 // The "Right now" panel. Keep it to about four short lines.
 export const now = [
-  'Building StoryCut, an AI-driven editing app for creators',
-  'Learning moving image practices at Duke',
-  'Occasionally making content and writing on Substack',
-  'Planning to return to Cloudflare as a PM intern (summer 2027)',
+  'Building StoryCut, an AI video editor',
+  'Studying moving image at Duke',
+  'Writing on Substack',
+  'Returning to Cloudflare as a PM intern, summer 2027',
 ];
 
 export const experience = [
@@ -58,8 +56,7 @@ export const experience = [
     team: 'Data & Observability',
     location: 'Austin, TX',
     dates: '2026',
-    summary:
-      'Product for Cloudflare Notifications: how customers find, manage, and receive alerts about their sites.',
+    summary: 'Made Cloudflare Notifications easier to find, manage, and trust.',
     points: [
       'Standardized webhook notifications across 80+ alert types and 40 teams, cutting user actions and alert content by 80%.',
       'Analyzed reliability tradeoffs across 7 receiving platforms to keep alert delivery consistent for 16K+ endpoints.',
@@ -73,8 +70,7 @@ export const experience = [
     team: 'Research',
     location: 'Stony Brook, NY',
     dates: '2025',
-    summary:
-      'Built an iOS diagnostic app for early acoustic neuroma detection using digital image speckle correlation.',
+    summary: 'Built an iOS app for early acoustic neuroma detection.',
     points: [
       'Defined photo-capture flows so non-clinical users could position patients consistently.',
       'Built Python + OpenCV pipelines for real-time image processing, contour analysis, and heatmaps.',
@@ -94,8 +90,7 @@ export const projects = [
     kind: 'App',
     year: '2026',
     title: 'StoryCut',
-    pitch:
-      'An AI-driven video editing app for iOS, Android, and web. I defined the product requirements and user flows, and built clip search with custom query parsing and 8-signal relevance ranking.',
+    pitch: 'AI video editing app for iOS, Android, and web. Led product and built clip search.',
     highlight: 'React Native · Expo · TypeScript',
     links: [{ label: 'Code', href: 'https://github.com/leah-song/storycut' }] as Link[],
   },
@@ -103,18 +98,16 @@ export const projects = [
     kind: 'Platform',
     year: '2026',
     title: 'DTS Mentor Matching',
-    pitch:
-      'A mentor-matching platform for Duke Technology Scholars connecting 1,000+ students, alumni, and industry leaders. I led the product and wrote the guide for non-technical admins.',
-    highlight: '1,000+ emails → one click · 10+ hours saved a week',
+    pitch: 'Mentor matching for 1,000+ Duke students, alumni, and industry leaders.',
+    highlight: '10+ hours saved a week',
     links: [] as Link[],
   },
   {
     kind: 'Research',
     year: '2023',
     title: 'Neuroscience of Bilingualism',
-    pitch:
-      'Studied how bilingualism shows up in brain structure. I built a Bash pipeline that scaled structural MRI analysis and ran statistical analyses on survey data.',
-    highlight: '92 MRI datasets processed automatically',
+    pitch: 'How bilingualism shapes the brain, studied through MRI data.',
+    highlight: '92 MRI datasets analyzed',
     links: [] as Link[], // TODO: add a paper or poster link if you have one
   },
 ];
