@@ -33,7 +33,7 @@ export const profile = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leah-song' },
     { label: 'GitHub', href: 'https://github.com/leah-song' },
   ] as Link[],
-  footerLine: 'Always happy to talk product, design, or film.',
+  footerLine: 'Always happy to talk product, design, or tech.',
 };
 
 // The four numbered columns under the hero.
@@ -41,7 +41,6 @@ export const pillars = [
   { title: 'Product', text: 'Talking to users, writing specs, and measuring whether the thing worked.' },
   { title: 'Design', text: 'Flows and interfaces that feel obvious, down to the empty states.' },
   { title: 'Tech', text: 'Shipping real software: mobile apps, data pipelines, and tools people use.' },
-  { title: 'Film', text: 'Short videos and stories about the people and places around me.' },
 ];
 
 // The "Right now" panel. Keep it to about four short lines.
