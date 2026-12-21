@@ -31,6 +31,7 @@ export const profile = {
     { label: 'Email', href: 'mailto:leah.song@duke.edu' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leah-song' },
     { label: 'GitHub', href: 'https://github.com/leah-song' },
+    { label: 'Substack', href: 'https://leahsng.substack.com' },
   ] as Link[],
   footerLine: 'Always happy to talk product, design, or tech.',
 };
@@ -117,6 +118,12 @@ export const projects = [
     links: [] as Link[], // TODO: add a paper or poster link if you have one
   },
 ];
+
+// Your Substack. The Writing section shows your latest posts from it automatically.
+export const writing = {
+  substackUrl: 'https://leahsng.substack.com',
+  count: 3,
+};
 
 // Upload videos to YouTube (or Vimeo) and paste the video ID here.
 // For https://www.youtube.com/watch?v=dQw4w9WgXcQ the ID is "dQw4w9WgXcQ".
