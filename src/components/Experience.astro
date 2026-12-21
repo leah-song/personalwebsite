@@ -1,5 +1,5 @@
 ---
-import { experience } from '../data/site';
+import { experience, skills } from '../data/site';
 ---
 
 <section id="experience" class="experience">
@@ -11,7 +11,8 @@ import { experience } from '../data/site';
       <article class="job">
         <div class="meta">
           <p class="dates">{job.dates}</p>
-          <p class="team">{job.team}</p>
+          {job.team && <p>{job.team}</p>}
+          <p>{job.location}</p>
         </div>
         <div>
           <h3>
@@ -24,6 +25,17 @@ import { experience } from '../data/site';
         </div>
       </article>
     ))}
+
+    <div class="skills">
+      {skills.map((group) => (
+        <div class="skill-row">
+          <p class="skill-label">{group.label}</p>
+          <div class="tags">
+            {group.items.map((s) => <span class="tag">{s}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -64,8 +76,31 @@ import { experience } from '../data/site';
   li + li {
     margin-top: 8px;
   }
+  .skills {
+    border-top: 1px solid var(--line);
+    padding-top: 40px;
+    display: grid;
+    gap: 16px;
+  }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .skill-label {
+    margin: 0;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   @media (max-width: 720px) {
-    .job {
+    .job,
+    .skill-row {
       grid-template-columns: 1fr;
       gap: 12px;
     }
