@@ -16,8 +16,7 @@ export const profile = {
   photoCaption: ['Leah Song', 'Duke University'],
   bio: [
     'Most recently I worked in product at Cloudflare on the Data & Observability team, making alerts easier to find, manage, and trust.',
-    'On campus I’m part of Duke Technology Scholars, Duke Student Government, and I’m a Resident Assistant.',
-    'I try to bring authenticity and a creative eye to everything I make.',
+    'I bring a global perspective and a creative, authentic eye to everything I make. From school to work and campus organizations, I care about capturing the process and sharing my thoughts as much as I do about the final delivery.',
   ],
   facts: [
     { label: 'Studying', value: 'B.S. Computer Science, Duke ’28' },
