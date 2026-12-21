@@ -11,7 +11,7 @@ export const profile = {
   intro:
     "I'm a computer science student at Duke interested in product, design, and content. I grew up across three countries and have lived on my own since 13, so I've learned to adapt fast and trust my own judgment.",
   // Your photo: add it to /public (e.g. /public/me.jpg) and set photo: '/me.jpg'.
-  photo: '',
+  photo: '/me.jpg',
   photoAlt: 'Leah Song',
   photoCaption: ['Leah Song', 'Duke University'],
   bio: [
