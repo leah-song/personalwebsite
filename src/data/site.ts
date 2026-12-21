@@ -97,7 +97,7 @@ export const projects = [
   {
     kind: 'Platform',
     year: '2026',
-    title: 'DTS Mentor Matching',
+    title: 'Duke Technology Scholars Mentor Matching',
     pitch: 'Mentor matching for 1,000+ Duke students, alumni, and industry leaders.',
     highlight: '10+ hours saved a week',
     links: [] as Link[],
