@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Replace with your real domain once you have one.
+// Your live address. Change it if you add a custom domain.
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://personalwebsite.leahsong23.workers.dev',
 });
