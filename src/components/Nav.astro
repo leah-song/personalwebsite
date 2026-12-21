@@ -5,18 +5,23 @@ const items = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
-  { href: '#film', label: 'Content & Film' },
+  { href: '#film', label: 'Films' },
 ];
 ---
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand">{profile.name}</a>
+    <a href="#top" class="brand">
+      <span class="logo" aria-hidden="true">L<span class="dot"></span></span>
+      {profile.name}
+    </a>
     <nav aria-label="Sections">
       <ul>
         {items.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a class="mono" href={item.href}>
+              {item.label}
+            </a>
           </li>
         ))}
       </ul>
@@ -29,7 +34,7 @@ const items = [
     position: sticky;
     top: 0;
     z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    background: color-mix(in oklch, var(--paper) 92%, transparent);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
@@ -37,42 +42,65 @@ const items = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    height: 80px;
     gap: 16px;
   }
   .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     font-family: var(--serif);
-    font-size: 20px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
   }
+  .logo {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    padding-right: 6px;
+  }
+  .dot {
+    position: absolute;
+    right: 8px;
+    bottom: 9px;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+  }
   ul {
     display: flex;
-    gap: 28px;
+    gap: 32px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
   ul a {
     text-decoration: none;
-    font-size: 15px;
-    color: var(--ink-soft);
+    color: var(--muted);
     white-space: nowrap;
   }
   ul a:hover {
-    color: var(--ink);
+    color: var(--accent);
   }
   @media (max-width: 720px) {
     .nav-inner {
       height: auto;
-      padding-top: 12px;
-      padding-bottom: 12px;
+      padding-top: 14px;
+      padding-bottom: 14px;
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
+      gap: 10px;
     }
     ul {
-      gap: 18px;
+      gap: 20px;
       overflow-x: auto;
       max-width: 100%;
     }

@@ -1,0 +1,30 @@
+---
+interface Props {
+  number: string;
+  title: string;
+}
+const { number, title } = Astro.props;
+---
+
+<div class="section-header">
+  <span class="mono num">{number}</span>
+  <h2>{title}</h2>
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .num {
+    color: var(--accent);
+  }
+  h2 {
+    font-size: clamp(40px, 5.5vw, 64px);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+</style>

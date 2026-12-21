@@ -1,12 +1,11 @@
 ---
-import { films } from '../data/site';
+import SectionHeader from './SectionHeader.astro';
+import { films, profile } from '../data/site';
 ---
 
-<section id="film" class="film">
+<section id="film">
   <div class="wrap">
-    <p class="eyebrow">Content & film</p>
-    <h2 class="section-title">Stories I've told</h2>
-
+    <SectionHeader number="04" title="Films" />
     <div class="grid">
       {films.map((f) => (
         <figure>
@@ -24,8 +23,8 @@ import { films } from '../data/site';
             )}
           </div>
           <figcaption>
-            <strong>{f.title}</strong>
-            <span>{f.note}</span>
+            <span class="title">{f.title}</span>
+            <span class="mono">{f.meta}</span>
           </figcaption>
         </figure>
       ))}
@@ -35,35 +34,46 @@ import { films } from '../data/site';
 
 <footer class="footer">
   <div class="wrap">
-    <p>© {new Date().getFullYear()} Leah Song. Made with Astro.</p>
+    <p class="mono kicker">Get in touch</p>
+    <h2>
+      Say <em>hello.</em>
+    </h2>
+    <p class="line">{profile.footerLine}</p>
+    <div class="bottom">
+      <ul>
+        {profile.links.map((l) => (
+          <li>
+            <a class="mono" href={l.href}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span class="mono">
+        {profile.name} · {new Date().getFullYear()}
+      </span>
+    </div>
   </div>
 </footer>
 
 <style>
-  .film {
-    background: var(--film-bg);
-    color: var(--film-ink);
-  }
-  .film .section-title {
-    color: var(--film-ink);
-  }
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    gap: 40px;
+    padding-top: 40px;
   }
   figure {
     margin: 0;
   }
   .frame {
     aspect-ratio: 16 / 9;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #2a2622;
+    background: oklch(24% 0.015 55);
     display: grid;
     place-items: center;
-    color: #6d655b;
-    font-size: 28px;
+    color: oklch(50% 0.02 60);
+    font-size: 26px;
+    overflow: hidden;
   }
   iframe {
     width: 100%;
@@ -71,24 +81,70 @@ import { films } from '../data/site';
     border: 0;
   }
   figcaption {
-    margin-top: 14px;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 16px;
   }
-  figcaption span {
-    color: #a59c8f;
-    font-size: 15px;
+  .title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 26px;
+    letter-spacing: -0.01em;
   }
+  figcaption .mono {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
   .footer {
-    background: var(--film-bg);
-    color: #8a8276;
-    font-size: 14px;
-    border-top: 1px solid #2a2622;
+    margin-top: 120px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0 40px;
   }
-  .footer p {
+  .kicker {
+    color: oklch(70% 0.02 70);
+    margin: 0 0 28px;
+  }
+  .footer h2 {
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .footer h2 em {
+    font-style: italic;
+  }
+  .line {
+    margin: 32px 0 64px;
+    font-size: 18px;
+    color: oklch(85% 0.02 80);
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 28px;
+    border-top: 1px solid oklch(35% 0.02 60);
+    color: oklch(70% 0.02 70);
+  }
+  .bottom ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
     margin: 0;
-    padding: 28px 0;
+    padding: 0;
+  }
+  .bottom a {
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .bottom a:hover {
+    color: var(--accent);
   }
   @media (max-width: 900px) {
     .grid {
