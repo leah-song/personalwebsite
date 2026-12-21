@@ -31,6 +31,7 @@ export const profile = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leah-song' },
     { label: 'GitHub', href: 'https://github.com/leah-song' },
     { label: 'Substack', href: 'https://leahsng.substack.com' },
+    { label: 'Instagram', href: 'https://www.instagram.com/leah.sng/' },
   ] as Link[],
 };
 
@@ -121,7 +122,5 @@ export const writing = {
 // Upload videos to YouTube (or Vimeo) and paste the video ID here.
 // For https://www.youtube.com/watch?v=dQw4w9WgXcQ the ID is "dQw4w9WgXcQ".
 export const films = [
-  { title: 'TODO: Film title', meta: '2026 · 0 MIN', youtubeId: '' },
-  { title: 'TODO: Film title', meta: '2025 · 0 MIN', youtubeId: '' },
-  { title: 'TODO: Film title', meta: '2025 · 0 MIN', youtubeId: '' },
+  { title: 'reflection on sophomore year at duke', meta: '2026 · 3 MIN', youtubeId: 'bwl-OY0hGMs' },
 ];

@@ -6,6 +6,7 @@ const items = [
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#writing', label: 'Writing' },
+  { href: '#film', label: 'Films' },
 ];
 ---
 
@@ -100,9 +101,12 @@ const items = [
       gap: 10px;
     }
     ul {
-      gap: 20px;
-      overflow-x: auto;
+      gap: 6px 14px;
+      flex-wrap: wrap;
       max-width: 100%;
+    }
+    ul a {
+      letter-spacing: 0.06em;
     }
   }
 </style>
