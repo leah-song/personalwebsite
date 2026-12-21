@@ -7,7 +7,6 @@ Astro site with four sections: About, Experience, Projects, Content & Film.
 Almost everything lives in `src/data/site.ts`. Search for `TODO` to find the placeholders.
 
 - **Photo:** add `public/me.jpg`, then swap the placeholder in `src/components/About.astro`.
-- **Resume:** add `public/resume.pdf`.
 - **Project screenshots:** add images to `public/projects/` and set `image: '/projects/name.png'`.
 - **Videos:** upload to YouTube, then paste each video ID into `films` in `site.ts`.
 

@@ -21,7 +21,6 @@ export const profile = {
     { label: 'Email', href: 'mailto:leah.song@duke.edu' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leah-song' },
     { label: 'GitHub', href: 'https://github.com/leah-song' },
-    { label: 'Resume', href: '/resume.pdf' },
   ] as Link[],
 };
 
