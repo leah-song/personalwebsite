@@ -88,14 +88,6 @@ export const skills = [
 
 export const projects = [
   {
-    kind: 'App',
-    year: '2026',
-    title: 'StoryCut',
-    pitch: 'AI video editing app for iOS, Android, and web. Led product and built clip search.',
-    highlight: 'React Native · Expo · TypeScript',
-    links: [{ label: 'Code', href: 'https://github.com/leah-song/storycut' }] as Link[],
-  },
-  {
     kind: 'Platform',
     year: '2026',
     title: 'Duke Technology Scholars Mentor Matching',
