@@ -2,20 +2,34 @@
 import { profile, pillars, now } from '../data/site';
 
 // Turn *word* into an accented italic word.
-const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
+const headlineText = profile.headline.replaceAll('*', '');
+// One entry per word, so the words can arrive one after another.
+const words = profile.headline
+  .split(/(\*[^*]+\*)/)
+  .flatMap((part) => {
+    const accent = part.startsWith('*');
+    return (accent ? part.slice(1, -1) : part)
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((text) => ({ text, accent }));
+  });
 ---
 
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
       <div class="copy">
-        <h1>
-          {headlineParts.map((part) =>
-            part.startsWith('*') ? <em class="accent">{part.slice(1, -1)}</em> : part,
-          )}
+        <h1 aria-label={headlineText}>
+          {words.map((w, i) => (
+            <Fragment>
+              <span class="word" aria-hidden="true" style={`--w: ${i}`}>
+                {w.accent ? <em class="accent">{w.text}</em> : w.text}
+              </span>{' '}
+            </Fragment>
+          ))}
         </h1>
-        <p class="intro">{profile.intro}</p>
-        <div class="actions">
+        <p class="intro" data-enter style="--i: 6">{profile.intro}</p>
+        <div class="actions" data-enter style="--i: 7">
           <a class="btn mono" href="#projects">See my work</a>
           <a class="mono text-link" href="#about">About me</a>
         </div>
@@ -29,7 +43,7 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
             <span class="mono">Your photo</span>
           )}
         </div>
-        <figcaption class="mono">
+        <figcaption class="mono" data-enter style="--i: 9">
           <span>{profile.photoCaption[0]}</span>
           <span>{profile.photoCaption[1]}</span>
         </figcaption>
@@ -38,7 +52,7 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
 
     <ol class="pillars">
       {pillars.map((p, i) => (
-        <li>
+        <li data-enter style={`--i: ${i + 9}`}>
           <span class="mono num">{String(i + 1).padStart(2, '0')}</span>
           <h3>{p.title}</h3>
           <p>{p.text}</p>
@@ -46,7 +60,7 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
       ))}
     </ol>
 
-    <div class="now">
+    <div class="now" data-reveal>
       <div>
         <p class="mono label">Right now</p>
         <h2>This term</h2>
@@ -72,6 +86,18 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
     font-size: clamp(34px, 4.4vw, 54px);
     line-height: 1.02;
     letter-spacing: -0.025em;
+  }
+  .word {
+    display: inline-block;
+    animation: word-in 800ms var(--ease-out) backwards;
+    animation-delay: calc(var(--w) * 40ms);
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+      filter: blur(6px);
+    }
   }
   .intro {
     margin: 16px 0 20px;
@@ -111,6 +137,33 @@ const headlineParts = profile.headline.split(/(\*[^*]+\*)/).filter(Boolean);
     height: 100%;
     object-fit: cover;
     object-position: 62% 50%;
+    transition: transform 700ms var(--ease-out);
+  }
+  /* The photo opens upward on first load, then leans in slightly on hover. */
+  .photo .frame {
+    animation: open 900ms var(--ease-in-out) backwards;
+  }
+  @keyframes open {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .frame:hover img {
+      transform: scale(1.03);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word,
+    .photo .frame {
+      animation-name: fade;
+    }
+    .frame:hover img {
+      transform: none;
+    }
   }
   figcaption {
     display: flex;

@@ -10,7 +10,7 @@ const single = films.length === 1;
     <SectionHeader number="05" title="Films" />
     <div class:list={['grid', { single }]}>
       {films.map((f) => (
-        <figure>
+        <figure data-reveal>
           <div class="frame">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${f.youtubeId}`}

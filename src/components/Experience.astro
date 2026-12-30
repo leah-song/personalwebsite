@@ -8,7 +8,7 @@ import { experience, skills } from '../data/site';
     <SectionHeader number="02" title="Experience" />
 
     {experience.map((job) => (
-      <article class="row">
+      <article class="row" data-reveal>
         <div class="meta mono">
           <span>
             {job.org} · {job.dates}
@@ -23,7 +23,7 @@ import { experience, skills } from '../data/site';
       </article>
     ))}
 
-    <div class="skills">
+    <div class="skills" data-reveal>
       {skills.map((group) => (
         <div class="skill-row">
           <span class="mono label">{group.label}</span>

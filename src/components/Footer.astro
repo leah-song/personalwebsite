@@ -73,11 +73,25 @@ import { profile } from '../data/site';
     flex-wrap: wrap;
   }
   ul a {
+    display: inline-block;
     color: var(--paper);
     text-decoration: none;
+    transition:
+      color 160ms ease,
+      transform 160ms var(--ease-out);
   }
-  ul a:hover {
-    color: var(--accent);
+  ul a:active {
+    transform: scale(0.96);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    ul a:hover {
+      color: var(--accent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ul a:active {
+      transform: none;
+    }
   }
   .year {
     color: oklch(70% 0.02 70);

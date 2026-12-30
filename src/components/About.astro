@@ -9,11 +9,11 @@ const [lead, ...rest] = profile.bio;
   <div class="wrap">
     <SectionHeader number="01" title="About" />
     <div class="grid">
-      <div class="text">
+      <div class="text" data-reveal>
         <p class="lead">{lead}</p>
         {rest.map((para) => <p>{para}</p>)}
       </div>
-      <dl class="facts">
+      <dl class="facts" data-reveal style="--i: 1">
         {profile.facts.map((f) => (
           <div>
             <dt class="mono">{f.label}</dt>

@@ -12,17 +12,17 @@ const fmt = (d: Date) =>
   <div class="wrap">
     <div class="head">
       <SectionHeader number="04" title="Writing" />
-      <a class="mono text-link all" href={writing.substackUrl}>All essays →</a>
+      <a class="mono text-link all" href={writing.substackUrl}>All essays <span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
     {posts.length > 0 ? (
       <div class="grid">
-        {posts.map((p) => (
-          <a class="post" href={p.url}>
+        {posts.map((p, i) => (
+          <a class="post" href={p.url} data-reveal style={`--i: ${i}`}>
             <span class="mono meta">{fmt(p.date)}</span>
             <h3>{p.title}</h3>
             <p>{p.subtitle}</p>
-            <span class="mono read">{p.minutes} min read</span>
+            <span class="mono read">{p.minutes} min read <span class="arrow" aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
@@ -53,6 +53,12 @@ const fmt = (d: Date) =>
     padding: 18px 24px 4px;
     border-left: 1px solid var(--line);
     text-decoration: none;
+    transition:
+      opacity 200ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .post:active {
+    transform: scale(0.985);
   }
   .post:first-child {
     border-left: 0;
@@ -66,9 +72,31 @@ const fmt = (d: Date) =>
     line-height: 1.25;
     letter-spacing: -0.01em;
     margin: 12px 0 8px;
+    transition: color 160ms ease;
   }
-  .post:hover h3 {
-    color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .post .arrow {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+    .post:hover .arrow,
+    .post:focus-visible .arrow {
+      opacity: 1;
+      transform: none;
+    }
+    .post:hover h3 {
+      color: var(--accent);
+    }
+    /* The other essays step back while one is pointed at. */
+    .grid:has(.post:hover) .post:not(:hover) {
+      opacity: 0.55;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post:active,
+    .post .arrow {
+      transform: none;
+    }
   }
   p {
     margin: 0 0 16px;
@@ -93,7 +121,8 @@ const fmt = (d: Date) =>
       border-bottom: 1px solid var(--line);
     }
     .all {
-      position: static;
+      position: relative;
+      bottom: auto;
       display: inline-block;
       margin-top: 12px;
     }

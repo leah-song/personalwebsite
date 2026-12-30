@@ -6,7 +6,7 @@ interface Props {
 const { number, title } = Astro.props;
 ---
 
-<div class="section-header">
+<div class="section-header" data-reveal>
   <span class="mono num">{number}</span>
   <h2>{title}</h2>
 </div>
@@ -17,7 +17,29 @@ const { number, title } = Astro.props;
     align-items: baseline;
     gap: 16px;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--ink);
+    position: relative;
+  }
+  /* The rule under the title draws itself in when the section appears. */
+  .section-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--ink);
+    transform-origin: left;
+  }
+  .section-header.is-shown::after {
+    animation: draw 900ms var(--ease-in-out) backwards;
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-header.is-shown::after {
+      animation: none;
+    }
   }
   .num {
     color: var(--accent);

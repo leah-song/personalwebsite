@@ -32,5 +32,27 @@ const {
   </head>
   <body>
     <slot />
+    <script>
+      // Reveal items once, as they are first scrolled to.
+      const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting, boundingClientRect } of entries) {
+            const passed = boundingClientRect.bottom < 0;
+            if (!isIntersecting && !passed) continue;
+            target.classList.remove('is-waiting');
+            // Items jumped past (a nav click, a #link) just appear.
+            if (!passed) target.classList.add('is-shown');
+            observer.unobserve(target);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      for (const el of items) {
+        if (el.getBoundingClientRect().top < window.innerHeight) continue;
+        el.classList.add('is-waiting');
+        observer.observe(el);
+      }
+    </script>
   </body>
 </html>

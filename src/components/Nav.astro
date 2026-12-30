@@ -25,10 +25,100 @@ const items = [
             </a>
           </li>
         ))}
+        <li class="marker" role="presentation"></li>
       </ul>
     </nav>
   </div>
 </header>
+
+<script>
+  const list = document.querySelector<HTMLElement>('.nav ul')!;
+  const marker = list.querySelector<HTMLElement>('.marker')!;
+  const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+
+  let current: HTMLAnchorElement | null = null; // the section being read
+  let hovered: HTMLAnchorElement | null = null;
+  let jumping = false; // scrolling because of a nav click
+  let jumpTimer = 0;
+  let queued = false;
+
+  // One line that slides under whichever link is hovered, else the current section.
+  function place(animate = true) {
+    const link = hovered ?? current;
+    if (!link) {
+      marker.style.opacity = '0';
+      return;
+    }
+    // Coming from hidden, fade in where it belongs instead of sliding across.
+    const jump = !animate || marker.style.opacity !== '1';
+    if (jump) marker.style.transition = 'opacity 200ms ease';
+    marker.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop + link.offsetHeight + 3}px) scaleX(${link.offsetWidth})`;
+    if (jump) {
+      marker.getBoundingClientRect(); // apply the position before transitions return
+      marker.style.transition = '';
+    }
+    marker.style.opacity = '1';
+  }
+
+  function setCurrent(link: HTMLAnchorElement | null) {
+    if (link === current) return;
+    current?.removeAttribute('aria-current');
+    link?.setAttribute('aria-current', 'true');
+    current = link;
+    place();
+  }
+
+  function read() {
+    queued = false;
+    if (jumping) return;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let index = -1;
+    sections.forEach((s, i) => {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) index = i;
+    });
+    if (atEnd && window.scrollY > 0) index = links.length - 1;
+    setCurrent(links[index] ?? null);
+  }
+
+  function endJump() {
+    if (!jumping) return;
+    jumping = false;
+    // Stay on the clicked link: a short last section may never reach the reading line.
+  }
+
+  links.forEach((a) => {
+    a.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovered = a;
+      place();
+    });
+    a.addEventListener('click', () => {
+      jumping = true; // go straight there, without stopping at each section passed
+      setCurrent(a);
+      clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(endJump, 1200);
+    });
+  });
+  list.addEventListener('pointerleave', () => {
+    hovered = null;
+    place();
+  });
+
+  window.addEventListener('scrollend', endJump);
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(read);
+    },
+    { passive: true },
+  );
+  window.addEventListener('resize', () => place(false));
+  document.fonts.ready.then(() => place(false));
+  read();
+</script>
 
 <style>
   .nav {
@@ -55,6 +145,7 @@ const items = [
     letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
+    transition: transform 160ms var(--ease-out);
   }
   .logo {
     position: relative;
@@ -77,6 +168,7 @@ const items = [
     background: var(--accent);
   }
   ul {
+    position: relative;
     display: flex;
     gap: 28px;
     list-style: none;
@@ -87,9 +179,52 @@ const items = [
     text-decoration: none;
     color: var(--muted);
     white-space: nowrap;
+    display: inline-block;
+    transition:
+      color 160ms ease,
+      transform 160ms var(--ease-out);
   }
-  ul a:hover {
-    color: var(--accent);
+  ul a[aria-current] {
+    color: var(--ink);
+  }
+  ul a:active,
+  .brand:active {
+    transform: scale(0.96);
+  }
+  .marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 280ms var(--ease-out),
+      opacity 200ms ease;
+  }
+  .dot {
+    transition: transform 240ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    ul a:hover {
+      color: var(--accent);
+    }
+    .brand:hover .dot {
+      transform: translateY(-3px) scale(1.4);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marker {
+      transition: opacity 200ms ease;
+    }
+    ul a:active,
+    .brand:active,
+    .brand:hover .dot {
+      transform: none;
+    }
   }
   @media (max-width: 720px) {
     .nav-inner {

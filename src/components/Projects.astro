@@ -8,7 +8,7 @@ import { projects } from '../data/site';
     <SectionHeader number="03" title="Projects" />
 
     {projects.map((p) => (
-      <article class="row">
+      <article class="row" data-reveal>
         <span class="meta mono">
           {p.kind} · {p.year}
         </span>
@@ -20,7 +20,7 @@ import { projects } from '../data/site';
             <div class="links">
               {p.links.map((l) => (
                 <a class="mono text-link" href={l.href}>
-                  {l.label} →
+                  {l.label} <span class="arrow" aria-hidden="true">→</span>
                 </a>
               ))}
             </div>
